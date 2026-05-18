@@ -1,124 +1,133 @@
-import { useState } from "react";
-import { NavLink } from "react-router-dom";
-import { ShoppingCart, User, Heart, Menu, X, Search } from "lucide-react";
-import useCartStore from "../store/useCartStore";
+import React, { useState } from "react";
+import {
+  Menu,
+  X,
+  ShoppingCart,
+  User,
+  Search,
+  Zap,
+  House,
+  ShoppingBag,
+} from "lucide-react";
 
-function Navbar() {
+export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const { cart } = useCartStore();
-
-  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <nav className="bg-white border-b sticky top-0 z-50 shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 lg:px-6">
-        <div className="flex items-center justify-between h-16 lg:h-20">
+    <nav className="bg-white shadow-md w-full">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 bg-gradient-to-br from-violet-600 to-pink-600 rounded-2xl flex items-center justify-center">
-              <span className="text-white font-bold text-2xl">C</span>
-            </div>
-            <h1 className="text-3xl font-bold tracking-tight text-gray-900">
-              Cartup
-            </h1>
+          <div className="flex items-center">
+            <a href="/" className="text-2xl font-bold text-indigo-600">
+              ShopEase
+            </a>
           </div>
 
-          {/* Search Bar */}
-          <div className="hidden md:flex flex-1 max-w-2xl mx-8">
-            <div className="relative w-full">
-              <input
-                type="text"
-                placeholder="Search products, brands and more..."
-                className="w-full bg-gray-100 border border-gray-300 focus:border-violet-500 rounded-full py-3 pl-12 pr-5 text-sm focus:outline-none transition-all"
-              />
-              <Search
-                className="absolute left-5 top-3.5 text-gray-400"
-                size={22}
-              />
-            </div>
-          </div>
-
-          {/* Right Icons */}
-          <div className="flex items-center gap-6">
-            <NavLink
-              to="/wishlist"
-              className="hidden lg:block hover:text-gray-700 transition"
+          {/* Desktop Menu */}
+          <div className="hidden md:flex items-center space-x-8">
+            <a
+              href="#"
+              className="text-gray-700 hover:text-indigo-600 transition"
             >
-              <Heart size={24} />
-            </NavLink>
-
-            <NavLink to="/account" className="hover:text-gray-700 transition">
-              <User size={24} />
-            </NavLink>
-
-            <NavLink
-              to="/cart"
-              className="relative hover:text-gray-700 transition"
+              Home
+            </a>
+            <a
+              href="#"
+              className="text-gray-700 hover:text-indigo-600 transition"
             >
-              <ShoppingCart size={24} />
-              {cartCount > 0 && (
-                <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs font-semibold w-5 h-5 rounded-full flex items-center justify-center">
-                  {cartCount}
+              Shop
+            </a>
+            <a
+              href="#"
+              className="text-gray-700 hover:text-indigo-600 transition"
+            >
+              Categories
+            </a>
+            <a
+              href="#"
+              className="text-gray-700 hover:text-indigo-600 transition"
+            >
+              Deals
+            </a>
+            <a
+              href="#"
+              className="text-gray-700 hover:text-indigo-600 transition"
+            >
+              Contact
+            </a>
+
+            {/* Icons */}
+            <div className="flex items-center space-x-4">
+              <button className="text-gray-700 hover:text-indigo-600">
+                <Search size={20} />
+              </button>
+
+              <button className="text-gray-700 hover:text-indigo-600">
+                <User size={20} />
+              </button>
+
+              <button className="relative text-gray-700 hover:text-indigo-600">
+                <ShoppingCart size={22} />
+                <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs px-1.5 rounded-full">
+                  2
                 </span>
-              )}
-            </NavLink>
+              </button>
+            </div>
+          </div>
 
+          {/* Mobile Menu Button */}
+          <div className="md:hidden">
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="lg:hidden text-gray-700"
+              className="text-gray-700"
             >
               {isOpen ? <X size={28} /> : <Menu size={28} />}
             </button>
           </div>
         </div>
-
-        {/* Desktop Navigation */}
-        <div className="hidden lg:flex items-center gap-8 text-sm font-medium pb-5">
-          <NavLink to="/shop" className="hover:text-violet-600 transition">
-            Shop
-          </NavLink>
-          <NavLink
-            to="/categories"
-            className="hover:text-violet-600 transition"
-          >
-            Categories
-          </NavLink>
-          <NavLink to="/deals" className="hover:text-violet-600 transition">
-            Deals
-          </NavLink>
-          <NavLink
-            to="/new-arrivals"
-            className="hover:text-violet-600 transition"
-          >
-            New Arrivals
-          </NavLink>
-          <NavLink to="/brands" className="hover:text-violet-600 transition">
-            Brands
-          </NavLink>
-        </div>
       </div>
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="lg:hidden border-t bg-white py-6 px-4">
-          {/* Mobile Search */}
-          <div className="mb-6">
-            <div className="relative">
-              <input
-                type="text"
-                placeholder="Search products..."
-                className="w-full bg-gray-100 border border-gray-300 rounded-full py-3 pl-12 text-sm"
-              />
-              <Search
-                className="absolute left-5 top-3.5 text-gray-400"
-                size={22}
-              />
-            </div>
+        <div className="fixed bottom-0 left-0 w-full bg-white border-t shadow-lg md:hidden z-50">
+          <div className="flex justify-around items-center h-16">
+            <a
+              href="#"
+              className="flex flex-col items-center text-gray-700 hover:text-indigo-600"
+            >
+              <House size={22} />
+              <span className="text-sm">Home</span>
+            </a>
+
+            <a
+              href="#"
+              className="flex flex-col items-center text-gray-700 hover:text-indigo-600"
+            >
+              <ShoppingBag size={22} />
+              <span className="text-sm">Shop</span>
+            </a>
+
+            <button className="flex flex-col items-center text-gray-700 hover:text-indigo-600">
+              <Search size={22} />
+              <span className="text-xs">Search</span>
+            </button>
+
+            <button className="relative flex flex-col items-center text-gray-700 hover:text-indigo-600">
+              <ShoppingCart size={22} />
+              <span className="absolute top-0 right-3 bg-red-500 text-white text-[10px] px-1 rounded-full">
+                2
+              </span>
+              <span className="text-xs">Cart</span>
+            </button>
+
+            <button className="flex flex-col items-center text-gray-700 hover:text-indigo-600">
+              <User size={22} />
+              <span className="text-xs">Account</span>
+            </button>
           </div>
         </div>
       )}
     </nav>
   );
 }
-
-export default Navbar;
